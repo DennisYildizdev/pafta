@@ -8,8 +8,12 @@ Pafta turns the design into a single-file eframe app that runs with `cargo run`.
 [Pafta-0.1.0-macos.dmg](https://github.com/DennisYildizdev/pafta/releases/latest) (macOS 11+, Apple Silicon and Intel)
 
 On macOS, open the DMG and drag Pafta into Applications. The app is not notarized by Apple, so
-the first time, right-click Pafta → Open → Open (or allow it under System Settings → Privacy &
-Security).
+macOS blocks it the first time ("Pafta.app Not Opened"): click Done, then go to System Settings →
+Privacy & Security, scroll down and click **Open Anyway** next to Pafta. Or in Terminal:
+
+```
+xattr -dr com.apple.quarantine /Applications/Pafta.app
+```
 
 ```
 cargo run --release
