@@ -4,7 +4,12 @@ A tool for designing egui interfaces by hand. Drag widgets into a window and lay
 Pafta turns the design into a single-file eframe app that runs with `cargo run`.
 
 **Download:** [Pafta.exe](https://github.com/DennisYildizdev/pafta/raw/main/dist/Pafta.exe)
-(Windows 10/11, no install needed)
+(Windows 10/11, no install needed) ·
+[Pafta-0.1.0-macos.dmg](https://github.com/DennisYildizdev/pafta/releases/latest) (macOS 11+, Apple Silicon and Intel)
+
+On macOS, open the DMG and drag Pafta into Applications. The app is not notarized by Apple, so
+the first time, right-click Pafta → Open → Open (or allow it under System Settings → Privacy &
+Security).
 
 ```
 cargo run --release
@@ -20,6 +25,16 @@ cargo build --release
 easy to find. The icon and version info are embedded in the exe (`build.rs`), and so is the
 Visual C++ runtime (`.cargo/config.toml`). It opens on any other Windows 10/11 machine
 without installing anything.
+
+## macOS app
+
+```
+./scripts/macos-dmg.sh
+```
+
+Builds a universal (Apple Silicon + Intel) `Pafta.app` with its icon and packs it into
+`dist/Pafta-<version>-macos.dmg`. Needs the Xcode command line tools and
+`rustup target add aarch64-apple-darwin x86_64-apple-darwin`.
 
 ## Language
 
